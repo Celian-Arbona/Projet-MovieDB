@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieBD — Base de données de films et séries</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/home.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar__container">
+            <a href="./index.html" class="navbar__logo" aria-label="Accueil MovieBD">
+                <img src="./assets/img/logo.png" alt="Accueil" class="navbar__logo-img">
+            </a>
+            <ul class="navbar__links">
+                <li><a href="#films" class="navbar__link">Films</a></li>
+                <li><a href="#series" class="navbar__link">Séries</a></li>
+                <li><a href="#populaires" class="navbar__link">Populaires</a></li>
+            </ul>
+            <div class="navbar__actions">
+                <a href="#favoris" class="navbar__favorites" id="favoritesBtn" aria-label="Mes favoris">
+                    <i class="fas fa-heart"></i>
+                    <span class="navbar__fav-count" id="favoritesCount">0</span>
+                </a>
+                <button class="navbar__burger" id="burgerBtn" aria-label="Ouvrir le menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menu mobile -->
+        <div class="navbar__mobile" id="mobileMenu">
+            <ul>
+                <li><a href="#films">Films</a></li>
+                <li><a href="#series">Séries</a></li>
+                <li><a href="#populaires">Populaires</a></li>
+                <li><a href="#favoris">Mes Favoris</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Barre de recherche -->
+    <header class="hero" id="hero">
+        <div class="hero__backdrop" id="heroBackdrop"></div>
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <div class="hero__search">
+                <input type="text" id="searchInput" class="hero__search-input" placeholder="Rechercher un film" autocomplete="off">
+                <button class="hero__search-btn" id="searchBtn" aria-label="Rechercher">
+                    <img src="./assets/img/search-icon.png" alt="Rechercher" class="hero__search-icon">
+                </button>
+                
+                <!-- Résultats de recherche -->
+                <div class="search-results" id="searchResults"></div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Section Tendances -->
+        <section class="section" id="tendances">
+            <div class="section__header">
+                <h2 class="section__title">Tendances</h2>
+                <div class="section__filters" id="trendFilters">
+                    <button class="filter-btn active" data-value="day">Aujourd'hui</button>
+                    <button class="filter-btn" data-value="week">Cette semaine</button>
+                </div>
+            </div>
+            <div class="cards-grid" id="trendGrid">
+                <div class="loader" id="trendLoader"><div class="spinner"></div></div>
+            </div>
+        </section>
+
+        <!-- Section Séries TV -->
+        <section class="section" id="series">
+            <div class="section__header">
+                <h2 class="section__title">Séries TV</h2>
+                <div class="section__filters" id="seriesFilters">
+                    <button class="filter-btn active" data-value="top_rated">Mieux notées</button>
+                    <button class="filter-btn" data-value="popular">Populaires</button>
+                </div>
+            </div>
+            <div class="cards-grid" id="seriesGrid">
+                <div class="loader"><div class="spinner"></div></div>
+            </div>
+        </section>
+
+        <!-- Section Films -->
+        <section class="section" id="films">
+            <div class="section__header">
+                <h2 class="section__title">Films</h2>
+                <div class="section__filters" id="movieFilters">
+                    <button class="filter-btn active" data-value="popular">Populaires</button>
+                    <button class="filter-btn" data-value="top_rated">Mieux notés</button>
+                    <button class="filter-btn" data-value="now_playing">En salle</button>
+                    <button class="filter-btn" data-value="upcoming">À venir</button>
+                </div>
+            </div>
+            <div class="cards-grid" id="movieGrid">
+                <div class="loader"><div class="spinner"></div></div>
+            </div>
+        </section>
+
+        <!-- Section Populaires -->
+        <section class="section" id="populaires">
+            <div class="section__header">
+                <h2 class="section__title">Populaires</h2>
+                <div class="section__filters" id="popularFilters">
+                    <button class="filter-btn active" data-value="movie">Films</button>
+                    <button class="filter-btn" data-value="tv">Séries</button>
+                </div>
+            </div>
+            <div class="cards-grid" id="popularGrid">
+                <div class="loader"><div class="spinner"></div></div>
+            </div>
+        </section>
+
+        <!-- Section Favoris -->
+        <section class="section section--favoris" id="favoris">
+            <div class="section__header">
+                <h2 class="section__title"><i class="fas fa-heart"></i> Mes Favoris</h2>
+                <button class="btn btn--outline btn--sm" id="clearFavBtn">
+                    <i class="fas fa-trash-alt"></i> Tout supprimer
+                </button>
+            </div>
+            <div class="cards-grid" id="favoritesGrid">
+                <p class="empty-msg" id="emptyFav">Aucun favori pour le moment. Cliquez sur le <i class="fas fa-heart"></i> d'une carte pour en ajouter.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bande-annonce -->
+    <div class="modal" id="trailerModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__body">
+            <button class="modal__close" id="modalClose" aria-label="Fermer"><i class="fas fa-times"></i></button>
+            <div class="modal__video" id="modalVideo"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="./index.html" class="footer__logo"><i class="fas fa-film"></i> MovieBD</a>
+            <p class="footer__text">Données fournies par <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.</p>
+        </div>
+    </footer>
+
+    <script src="./assets/js/utils/config.js"></script>
+    <script src="./assets/js/utils/helpers.js"></script>
+    <script src="./assets/js/utils/storage.js"></script>
+    <script src="./assets/js/models/Media.js"></script>
+    <script src="./assets/js/api/TmdbApi.js"></script>
+    <script src="./assets/js/components/Card.js"></script>
+    <script src="./assets/js/components/SearchBar.js"></script>
+    <script src="./assets/js/components/FilterBar.js"></script>
+    <script src="./assets/js/components/Modal.js"></script>
+    <script src="./assets/js/components/FavoritesManager.js"></script>
+    <script src="./assets/js/components/ScrollReveal.js"></script>
+    <script src="./assets/js/pages/HomePage.js"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+</html>
